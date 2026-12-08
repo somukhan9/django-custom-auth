@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Home &middot; Custom Auth{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Django custom authentication</p>
+  <h1>One account.<br>Two ways to sign in.</h1>
+  <p class="lede">
+    Users create a single account with a username and an email address, then
+    sign in with whichever one they prefer. Both are unique and validated
+    case-insensitively.
+  </p>
+
+  <div class="hero-actions">
+    {% if user.is_authenticated %}
+      <a class="btn btn-primary" href="{% url 'auth_app:profile' %}">Go to your profile</a>
+    {% else %}
+      <a class="btn btn-primary" href="{% url 'auth_app:signup' %}">Create an account</a>
+      <a class="btn btn-ghost" href="{% url 'auth_app:login' %}">Sign in</a>
+    {% endif %}
+  </div>
+</section>
+
+<section class="features">
+  <article class="feature">
+    <h2>Username or email</h2>
+    <p>A single login field accepts either identifier, so users never have to remember which one they signed up with.</p>
+  </article>
+  <article class="feature">
+    <h2>Custom user model</h2>
+    <p>Built on <code>AbstractBaseUser</code> and <code>PermissionsMixin</code>, with a required, unique email alongside the username.</p>
+  </article>
+  <article class="feature">
+    <h2>Case-insensitive</h2>
+    <p>Emails are stored lower-cased and database constraints prevent duplicates such as <code>Sam</code> and <code>sam</code>.</p>
+  </article>
+</section>
+
+{% if user.is_authenticated %}
+<section class="panel">
+  <h2>Signed in</h2>
+  <dl class="details">
+    <div><dt>Username</dt><dd>{{ user.username }}</dd></div>
+    <div><dt>Email</dt><dd>{{ user.email }}</dd></div>
+    <div><dt>Name</dt><dd>{{ user.get_full_name }}</dd></div>
+    <div><dt>Joined</dt><dd>{{ user.date_joined|date:"M j, Y" }}</dd></div>
+  </dl>
+</section>
+{% endif %}
+{% endblock %}
